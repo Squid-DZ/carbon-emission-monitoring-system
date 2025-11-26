@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carbon.monitoring.backend.mapper.RegulatorMapper">
+    <select id="selectAll" resultType="com.carbon.monitoring.backend.entity.Regulator">
+        select * from regulator
+    </select>
+    <select id="selectByRegulatorId" resultType="com.carbon.monitoring.backend.entity.Regulator">
+        select * from regulator where regulator_id = #{regulatorId}
+    </select>
+    <insert id="insert" parameterType="com.carbon.monitoring.backend.entity.Regulator">
+        insert into regulator(regulator_id, regulator_name, address, jurisdiction,contact_person, contact_phone)
+        values (#{regulatorId},#{regulatorName},#{address},#{jurisdiction},#{contactPerson},#{contactPhone})
+    </insert>
+</mapper>

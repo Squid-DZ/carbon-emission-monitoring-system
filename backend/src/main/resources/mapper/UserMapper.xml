@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carbon.monitoring.backend.mapper.UserMapper">
+    <select id="selectAll" resultType="com.carbon.monitoring.backend.entity.User">
+        select * from user
+    </select>
+    <select id="selectByUserId" resultType="com.carbon.monitoring.backend.entity.User">
+        select user.*, company_name as sector from user left join company
+        on user.company_id = company.company_id
+        where user_id = #{userId}
+    </select>
+    <insert id="insert" parameterType="com.carbon.monitoring.backend.entity.User" useGeneratedKeys="true" keyProperty="userId">
+        insert into user(user_name, password, email, role, company_id, regulator_id)
+        values (#{userName},#{password},#{email},#{role},#{companyId},#{regulatorId})
+    </insert>
+    <select id="selectByNameAndEmail" resultType="com.carbon.monitoring.backend.entity.User">
+        select * from user where user_name = #{userName} and email = #{email}
+    </select>
+    <select id="selectComUserList" resultType="com.carbon.monitoring.backend.entity.User">
+        select user.*,company.company_name as sector from user join company on user.company_id = company.company_id
+        <where>
+            <if test="userName != null">and user_name like concat('%',#{userName},'%')</if>
+            <if test="companyId != null">and user.company_id = #{companyId}</if>
+        </where>
+    </select>
+    <update id="updateAvatar" parameterType="com.carbon.monitoring.backend.entity.User">
+        update `user` set avatar = #{avatar} where user_id = #{userId}
+    </update>
+    <update id="updateUserImf" parameterType="com.carbon.monitoring.backend.entity.User">
+        update `user`
+        <set>
+            <if test="userName != null"> user_name = #{userName}, </if>
+            <if test="password != null"> password = #{password}, </if>
+            <if test="email != null"> email = #{email}, </if>
+            <if test="role != null"> role = #{role}, </if>
+            <if test="companyId != null"> company_id = #{companyId} </if>
+            <if test="regulatorId != null"> regulator_id = #{regulatorId} </if>
+            where user_id = #{userId}
+        </set>
+    </update>
+</mapper>

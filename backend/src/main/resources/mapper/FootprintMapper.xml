@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carbon.monitoring.backend.mapper.FootprintMapper">
+    <insert id="insert">
+        insert into footprint(footprint_id, company_id, product_id, product_name, emission_data, created_at, end_at)
+        values (#{footprintId},#{companyId},#{productId},#{productName},#{emissionData},#{createdAt},#{endAt})
+    </insert>
+    <update id="updata">
+        update footprint set company_id = #{companyId}, product_id = #{productId}, product_name = #{productName},
+                             emission_data = #{emissionData}, created_at = #{createdAt}, end_at = #{endAt}
+        where footprint_id = #{footprintId}
+    </update>
+
+    <select id="selectFootprintList" resultType="com.carbon.monitoring.backend.entity.Footprint">
+        select footprint.*, company_name from footprint join company on footprint.company_id = company.company_id
+        <where>
+            <if test="companyName != null">and company_name like concat('%', #{companyName},'%')</if>
+            <if test="productName != null">and product_name like concat('%',#{productName},'%')</if>
+        </where>
+    </select>
+
+</mapper>

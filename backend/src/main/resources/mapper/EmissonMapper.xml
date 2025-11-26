@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carbon.monitoring.backend.mapper.EmissionMapper">
+    <insert id="insert">
+        insert into emission(company_id, equipment_id, emission_data, data_source, created_at)
+        values(#{companyId},#{equipmentId},#{emissionData},#{dataSource},#{createdAt})
+    </insert>
+    <insert id="insertKeyEmission">
+        insert into key_emission(company_id, equipment_id, emission_data, data_source, created_at)
+        values(#{companyId},#{equipmentId},#{emissionData},#{dataSource},#{createdAt})
+    </insert>
+    <select id="selectComEmission" resultType="com.carbon.monitoring.backend.entity.Emission">
+        select equipment_name, emission.equipment_id, emission_data, data_source, emission.created_at
+        from emission left join equipment
+        on emission.company_id = equipment.company_id and emission.equipment_id = equipment.equipment_id
+        where emission.company_id = #{companyId}
+        AND emission.created_at BETWEEN #{createdAt} AND #{endAt}
+    </select>
+    <select id="selectEqEmission" resultType="map">
+        select type, sum(emission_data) as emission_data from emission left join equipment
+        on emission.company_id = equipment.company_id and emission.equipment_id = equipment.equipment_id
+        where emission.company_id = #{companyId} AND emission.created_at BETWEEN #{createdAt} AND #{endAt}
+        group by type
+    </select>
+    <select id="selectKeyEmissionList" resultType="com.carbon.monitoring.backend.entity.Emission">
+        select key_emission.key_emission_id as emission_id, company.company_name, company.company_id,
+               equipment_name, key_emission.equipment_id, key_emission.emission_data, data_source,
+               key_emission.created_at
+        from key_emission,equipment,company
+        where key_emission.company_id = equipment.company_id
+        and key_emission.equipment_id = equipment.equipment_id
+        and key_emission.company_id = company.company_id
+        and is_critical = 1
+        <if test="emission.companyName != null">and company_name like concat("%",#{emission.companyName},"%")</if>
+        <if test="emission.equipmentName != null">and equipment.equipment_name like concat("%",#{emission.equipmentName},"%")</if>
+        <if test="createdAt != null">and key_emission.created_at &gt;= #{createdAt}</if>
+        <if test="endAt != null">and key_emission.created_at &lt;= #{endAt}</if>
+
+    </select>
+</mapper>

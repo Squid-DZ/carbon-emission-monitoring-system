@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carbon.monitoring.backend.mapper.CompanyMapper">
+    <select id="selectAll" resultType="com.carbon.monitoring.backend.entity.Company">
+        select * from company
+    </select>
+    <select id="selectByCompanyId" resultType="com.carbon.monitoring.backend.entity.Company">
+        select * from company where company_id = #{companyId}
+    </select>
+    <select id="selectCompanyList" resultType="com.carbon.monitoring.backend.entity.Company">
+        select company_id,company_name from company where
+        <if test="companyName != null"> company_name like concat('%',#{companyName},'%')</if>
+    </select>
+    <insert id="insert" parameterType="com.carbon.monitoring.backend.entity.Company">
+        insert into company(company_id, company_name, address, contact_person, contact_phone)
+        values (#{companyId},#{companyName},#{address},#{contactPerson},#{contactPhone})
+    </insert>
+</mapper>

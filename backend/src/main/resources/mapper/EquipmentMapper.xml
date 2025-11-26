@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carbon.monitoring.backend.mapper.EquipmentMapper">
+    <insert id="insert" parameterType="com.carbon.monitoring.backend.entity.Equipment" useGeneratedKeys="true" keyProperty="equipmentId">
+        insert into equipment(equipment_id, company_id, equipment_name, type, model, is_critical, status, created_at)
+        values (#{equipmentId},#{companyId},#{equipmentName},#{type},#{model},#{isCritical},#{status},#{createdAt})
+    </insert>
+    <update id="update">
+        update equipment set equipment.equipment_id = #{equipmentId}, equipment_name = #{equipmentName}, type = #{type},
+                             model = #{model}, is_critical =#{isCritical}, status = #{status}, created_at = #{createdAt}
+        where equipment_id = #{equipmentId}
+    </update>
+    <delete id="deleteByIds">
+        delete from equipment
+        where equipment_id in 
+        <foreach collection="equipmentIds" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectEquipmentList" resultType="com.carbon.monitoring.backend.entity.Equipment">
+        select equipment.*,company_name from equipment join company on equipment.company_id = company.company_id
+        <where>
+            <if test="companyName != null">and company_name like concat("%", #{companyName},"%")</if>
+            <if test="equipmentName != null">and equipment_name like concat("%", #{equipmentName},"%")</if>
+        </where>
+    </select>
+    <select id="selectByCompanyAndName" resultType="com.carbon.monitoring.backend.entity.Equipment">
+        select * from equipment where company_id = #{companyId} and equipment_name = #{equipmentName}
+    </select>
+</mapper>

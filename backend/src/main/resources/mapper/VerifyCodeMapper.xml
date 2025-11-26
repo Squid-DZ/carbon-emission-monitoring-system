@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carbon.monitoring.backend.mapper.VerifyCodeMapper">
+    <select id="selectAll" resultType="com.carbon.monitoring.backend.entity.User">
+        select * from user
+    </select>
+    <select id="selectByEmail" resultType="com.carbon.monitoring.backend.entity.VerifyCode">
+        select * from verify_code where email=#{email}
+    </select>
+    <insert id="insert" parameterType="com.carbon.monitoring.backend.entity.VerifyCode">
+        insert into verify_code (email, code, created_at)
+        values (#{email}, #{code}, #{created_at})
+    </insert>
+    <update id="updateByEmail" parameterType="com.carbon.monitoring.backend.entity.VerifyCode">
+        update verify_code set code = #{code}, created_at = #{created_at}
+        where email = #{email}
+    </update>
+</mapper>

@@ -2,41 +2,71 @@
   <div class="container">
     <div class="header">
       <div class="logo-box">
-        <img src="@/assets/image/CEMS_logo.png" alt="" class="logo">
+        <img src="@/assets/image/CEMS_logo.png" alt="" class="logo" />
       </div>
       <div class="title-box">
-        <span class="title">数 字 化 碳 排 放 监 控 系 统<br>Carbon emission monitor system</span>
+        <span class="title">
+          数 字 化 碳 排 放 监 控 系 统
+          <br />
+          Carbon emission monitor system
+        </span>
       </div>
     </div>
 
     <div class="content">
       <div class="form-box">
         <div class="formbox-title"><span>欢迎登录</span></div>
-        <div style="width: 80%;margin: 10% 10% 20% 10%">
-          <el-form :model="data.form" ref="formRef" :rules="data.rules" destroy-on-close>
+        <div style="width: 80%; margin: 10% 10% 20% 10%">
+          <el-form
+            :model="data.form"
+            ref="formRef"
+            :rules="data.rules"
+            destroy-on-close>
             <el-form-item prop="userId">
-              <el-input size="large" v-model="data.form.userId" placeholder="请输入账号" prefix-icon="User"></el-input>
+              <el-input
+                size="large"
+                v-model="data.form.userId"
+                placeholder="请输入账号"
+                prefix-icon="User"></el-input>
             </el-form-item>
             <el-form-item prop="password">
-              <el-input size="large" v-model="data.form.password" placeholder="请输入密码" prefix-icon="Lock" type="password"
+              <el-input
+                size="large"
+                v-model="data.form.password"
+                placeholder="请输入密码"
+                prefix-icon="Lock"
+                type="password"
                 show-password></el-input>
             </el-form-item>
             <el-form-item prop="role">
-              <el-select v-model="data.form.role" placeholder="请选择身份" size="large">
-                <el-option v-for="(item, index) in data.roleOption" :key="index" :label="item.label"
+              <el-select
+                v-model="data.form.role"
+                placeholder="请选择身份"
+                size="large">
+                <el-option
+                  v-for="(item, index) in data.roleOption"
+                  :key="index"
+                  :label="item.label"
                   :value="item.value"></el-option>
               </el-select>
             </el-form-item>
           </el-form>
 
-          <el-button @click="login(data.form)" size="large" style="width: 100%" type="primary">登录</el-button>
-          <div style="position: relative;margin-top: 15px; text-align: center;">
-            <a href="/register" style="text-decoration: none; color: #777777">注册新账号</a>
+          <el-button
+            @click="login(data.form)"
+            size="large"
+            style="width: 100%"
+            type="primary">
+            登录
+          </el-button>
+          <div style="position: relative; margin-top: 15px; text-align: center">
+            <a href="/register" style="text-decoration: none; color: #777777">
+              注册新账号
+            </a>
           </div>
         </div>
       </div>
     </div>
-
   </div>
 </template>
 
@@ -97,7 +127,6 @@ const login = (form) => {
   position: absolute;
   width: 100vw;
   height: 100vh;
-
 
   background-image: url(@/assets/image/login_bg.jpg);
   background-size: cover;
@@ -169,7 +198,7 @@ const login = (form) => {
   top: 13%;
 }
 
-@media(aspect-ratio <1) {
+@media (aspect-ratio <1) {
   .form-box {
     left: 50%;
     top: 50%;
@@ -183,7 +212,6 @@ const login = (form) => {
   .title {
     font-size: 140%;
   }
-
 }
 
 .formbox-title {

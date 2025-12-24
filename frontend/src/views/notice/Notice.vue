@@ -121,11 +121,17 @@
 <script setup>
 import { ref, reactive, computed } from "vue";
 import { selectNoticePage } from "@/services/notice.service";
-import { NoticeDialog } from "@/components/data-dialogs";
+// import { NoticeDialog } from "@/components/data-dialogs";
 import { getUserImf } from "@/services/userImf.service";
 import { ElMessage, ElMessageBox } from "element-plus";
 import { vLazyImg } from "@/directives/lazyImg";
 import { deleteNotice } from "../../services/notice.service";
+import { defineAsyncComponent } from "vue";
+
+// 延迟加载组件
+const NoticeDialog = defineAsyncComponent(() =>
+  import("@/components/data-dialogs/NoticeDialog.vue")
+);
 
 const data = reactive({
   form: {},

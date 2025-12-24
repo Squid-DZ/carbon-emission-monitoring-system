@@ -25,6 +25,9 @@
             <if test="companyId != null">and user.company_id = #{companyId}</if>
         </where>
     </select>
+    <select id="selectEmailByCompanyId" resultType="java.lang.String">
+        select user.email from user where company_id = #{companyId}  limit 1
+    </select>
     <update id="updateAvatar" parameterType="com.carbon.monitoring.backend.entity.User">
         update `user` set avatar = #{avatar} where user_id = #{userId}
     </update>

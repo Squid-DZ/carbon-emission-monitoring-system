@@ -1,5 +1,6 @@
 package com.carbon.monitoring.backend.service.impl;
 
+import com.carbon.monitoring.backend.entity.Email;
 import com.carbon.monitoring.backend.entity.User;
 import com.carbon.monitoring.backend.entity.VerifyCode;
 import com.carbon.monitoring.backend.mapper.VerifyCodeMapper;
@@ -27,21 +28,21 @@ public class EmailServiceImpl implements EmailService {
     private VerifyCodeMapper verifyCodeMapper;
 
     @Override
-    public void sendEmail(String toEmail, String subject, String text) {
+    public void sendEmail(Email email) {
         // 创建邮件对象实例
         MimeMessage mimeMessage = javaMailSender.createMimeMessage();
         try {
             MimeMessageHelper messageHelper = new MimeMessageHelper(mimeMessage, true);
             // 设置主题
-            messageHelper.setSubject(subject);
+            messageHelper.setSubject(email.getSubject());
             // 设置邮件发送者
             messageHelper.setFrom(emailSender);
             // 设置邮件接收者
-            messageHelper.setTo(toEmail);
+            messageHelper.setTo(email.getToEmail());
             // 设置邮件发送日期
             messageHelper.setSentDate(new Date());
             // 设置邮件正文
-            messageHelper.setText(text, true);
+            messageHelper.setText(email.getText(), true);
 
         } catch (MessagingException e) {
             e.printStackTrace();
@@ -58,7 +59,8 @@ public class EmailServiceImpl implements EmailService {
         String verCode = String.valueOf(code);
         String subject = "【CEMS】邮箱验证码";
         String text = "【CEMS】验证码:"+verCode+", 有效期五分钟，请勿泄露给他人，如非本人操作，请忽略此信息。";
-        sendEmail(toEmail,subject,text);
+        Email email = new Email(toEmail,subject,text);
+        sendEmail(email);
 
         // 将验证码写入数据库
         VerifyCode verifyCode = new VerifyCode(toEmail,verCode,LocalDateTime.now());

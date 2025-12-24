@@ -6,7 +6,7 @@ export const selectEquipmentPage = async (equipment, pageNum, pageSize) => {
   });
   return imf;
 };
-
+// 查询设备数量
 export const selectEqCount = async (companyId) => {
   const imf = await request.get(`/equipment/selectEqCount`, {
     params: { companyId },

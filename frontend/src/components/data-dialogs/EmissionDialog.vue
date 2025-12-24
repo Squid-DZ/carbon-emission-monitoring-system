@@ -4,90 +4,59 @@
     title="碳排放信息"
     width="520"
     destroy-on-close
-    @close="emits('update:emissionDialogVisiable', false);"
-    @open="open"
-  >
-    <el-form
-      :model="data.form"
-      :rules="data.rules"
-      :label-width="90"
-    >
-      <el-form-item
-        label="企业编号"
-        prop="companyId"
-      >
+    @close="emits('update:emissionDialogVisiable', false)"
+    @open="open">
+    <el-form :model="data.form" :rules="data.rules" :label-width="90">
+      <el-form-item label="企业编号" prop="companyId">
         <el-input
           v-model="data.form.companyId"
           autocomplete="off"
           placeholder="请输入企业编号"
-          :disabled="props.companyId != null"
-        />
+          :disabled="props.companyId != null" />
       </el-form-item>
-      <el-form-item
-        label="设备名"
-        prop="equipmentName"
-      >
+      <el-form-item label="设备名" prop="equipmentName">
         <el-input
           v-model="data.form.equipmentName"
           autocomplete="off"
-          placeholder="请输入设备名称"
-        />
+          placeholder="请输入设备名称" />
       </el-form-item>
-      <el-form-item
-        label="排放量"
-        prop="emissionData"
-      >
+      <el-form-item label="排放量" prop="emissionData">
         <el-input
           v-model="data.form.emissionData"
           autocomplete="off"
-          placeholder="请输入排放量"
-        />
+          placeholder="请输入排放量" />
       </el-form-item>
-      <el-form-item
-        label="数据来源"
-        prop="dataSource"
-      >
+      <el-form-item label="数据来源" prop="dataSource">
         <el-input
           v-model="data.form.dataSource"
           autocomplete="off"
           placeholder="请输入数据来源"
-          disabled
-        />
+          disabled />
       </el-form-item>
-      <el-form-item
-        label="查表时间"
-        prop="createdAt"
-      >
+      <el-form-item label="查表时间" prop="createdAt">
         <div class="block">
           <el-date-picker
             v-model="data.form.createdAt"
             type="datetime"
             placeholder="请选择查表时间"
             format="YYYY-MM-DDTHH:mm:ss"
-            value-format="YYYY-MM-DDTHH:mm:ss"
-          />
+            value-format="YYYY-MM-DDTHH:mm:ss" />
         </div>
       </el-form-item>
     </el-form>
     <template #footer>
       <div class="dialog-footer">
-        <el-button
-          type="primary"
-          @click="addData"
-        >
-          添加
-        </el-button>
+        <el-button type="primary" @click="addData">添加</el-button>
         <el-button
           type="info"
-          @click="emits('update:emissionDialogVisiable',false)"
-        >
+          @click="emits('update:emissionDialogVisiable', false)">
           取消
         </el-button>
       </div>
     </template>
   </el-dialog>
 </template>
-  
+
 <script setup>
 import { ref, reactive } from "vue";
 import { addEmission } from "@/services/emission.service";
@@ -122,6 +91,5 @@ const open = () => {
   };
 };
 </script>
-  
-<style scoped>
-</style>
+
+<style scoped></style>

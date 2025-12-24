@@ -75,6 +75,7 @@ import {
 } from "@/services/emission.service";
 import { selectEqCount } from "@/services/equipment.service";
 import { getUserImf } from "@/services/userImf.service";
+import { batchRequest } from "../../utils/request";
 import { ElMessage } from "element-plus";
 import DataRangePicker from "@/components/common/DataRangePicker.vue";
 
@@ -91,28 +92,21 @@ const data = reactive({
 });
 
 const load = async () => {
-  const emissionImf = await selectComEmission(
-    data.companyId,
-    data.time[0],
-    data.time[1]
-  );
-  const eqEmissionImf = await selectEqEmission(
-    data.companyId,
-    data.time[0],
-    data.time[1]
-  );
-  const eqCountImf = await selectEqCount(data.companyId);
-  if (
-    emissionImf.code === "200" ||
-    eqEmissionImf.code === "200" ||
-    eqCountImf.code === "200"
-  ) {
-    data.emissionData = emissionImf.data;
-    data.eqEmissionData = eqEmissionImf;
-    data.eqCount = eqCountImf.data;
-  } else {
-    ElMessage.error("系统异常,请稍后重试");
-  }
+  const getEmissionImf = async () =>
+    await selectComEmission(data.companyId, data.time[0], data.time[1]);
+  const getEqEmissionImf = async () =>
+    await selectEqEmission(data.companyId, data.time[0], data.time[1]);
+  const getEqCountImf = async () => await selectEqCount(data.companyId);
+
+  const { emissionImf, eqEmissionImf, eqCountImf } = await batchRequest([
+    { key: "emissionImf", fn: getEmissionImf },
+    { key: "eqEmissionImf", fn: getEqEmissionImf },
+    { key: "eqCountImf", fn: getEqCountImf },
+  ]);
+
+  data.emissionData = emissionImf;
+  data.eqEmissionData = eqEmissionImf;
+  data.eqCount = eqCountImf;
 };
 
 const Initialization = async () => {

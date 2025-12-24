@@ -20,6 +20,7 @@ export const selectKeyEmissionPage = async (
   return imf;
 };
 
+// 单条碳排放数据
 export const selectComEmission = async (companyId, createdAt, endAt) => {
   if (createdAt != null) {
     var newCreatedAt = createdAt.toISOString().slice(0, -5);
@@ -34,6 +35,7 @@ export const selectComEmission = async (companyId, createdAt, endAt) => {
   return imf;
 };
 
+// 查询设备排放（按设备类型汇总）
 export const selectEqEmission = async (companyId, createdAt, endAt) => {
   if (createdAt != null) {
     var newCreatedAt = createdAt.toISOString().slice(0, -5);
@@ -80,10 +82,9 @@ export const selectEqEmission = async (companyId, createdAt, endAt) => {
         types.push(item.type);
       }
     });
-    return [emissions, types];
-  } else {
-    return imf;
+    imf.data = [emissions, types];
   }
+  return imf;
 };
 
 export const addEmission = async (emission) => {

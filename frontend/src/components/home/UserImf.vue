@@ -5,104 +5,57 @@
     width="520"
     destroy-on-close
     @close="close"
-    @open="load"
-  >
-    <div style="display: flex; justify-content: center;">
+    @open="load">
+    <div style="display: flex; justify-content: center">
       <el-upload
         class="avatar-uploader"
         action="http://localhost:9090/files/upload"
         :headers="data.uploadHeader"
         :show-file-list="false"
-        :on-success="handleAvatarSuccess"
-      >
-        <img
-          v-if="data.form.avatar"
-          :src="data.form.avatar"
-          class="avatar"
-        />
-        <el-icon
-          v-else
-          class="avatar-uploader-icon"
-        >
-          <Plus />头像
+        :on-success="handleAvatarSuccess">
+        <img v-if="data.form.avatar" :src="data.form.avatar" class="avatar" />
+        <el-icon v-else class="avatar-uploader-icon">
+          <Plus />
+          头像
         </el-icon>
       </el-upload>
     </div>
 
-    <el-form
-      :model="data.form"
-      :rules="data.rules"
-      :label-width="90"
-    >
-      <el-form-item
-        label="账号"
-        prop="userId"
-      >
-        <el-input
-          v-model="data.form.userId"
-          autocomplete="off"
-          disabled
-        />
+    <el-form :model="data.form" :rules="data.rules" :label-width="90">
+      <el-form-item label="账号" prop="userId">
+        <el-input v-model="data.form.userId" autocomplete="off" disabled />
       </el-form-item>
-      <el-form-item
-        label="姓名"
-        prop="userName"
-      >
+      <el-form-item label="姓名" prop="userName">
         <el-input
           v-model="data.form.userName"
           autocomplete="off"
-          placeholder="请输入姓名"
-        />
+          placeholder="请输入姓名" />
       </el-form-item>
-      <el-form-item
-        label="邮箱"
-        prop="email"
-      >
+      <el-form-item label="邮箱" prop="email">
         <el-input
           v-model="data.form.email"
           autocomplete="off"
-          placeholder="请输入邮箱"
-        />
+          placeholder="请输入邮箱" />
       </el-form-item>
-      <el-form-item
-        label="身份"
-        prop="role"
-      >
+      <el-form-item label="身份" prop="role">
         <el-input
           v-model="data.roleOption[data.form.role]"
           autocomplete="off"
-          disabled
-        />
+          disabled />
       </el-form-item>
-      <el-form-item
-        label="部门号"
-        prop="sectorId"
-      >
-        <el-input
-          v-model="data.form.sectorId"
-          autocomplete="off"
-          disabled
-        />
+      <el-form-item label="部门号" prop="sectorId">
+        <el-input v-model="data.form.sectorId" autocomplete="off" disabled />
       </el-form-item>
     </el-form>
 
     <template #footer>
       <div class="dialog-footer">
-        <el-button
-          type="info"
-          @click="emits('update:userImfVisiable', false)"
-        >
+        <el-button type="info" @click="emits('update:userImfVisiable', false)">
           取消
         </el-button>
-        <el-button
-          type="primary"
-          @click="saveUserImf"
-        >
-          确认修改
-        </el-button>
+        <el-button type="primary" @click="saveUserImf">确认修改</el-button>
       </div>
     </template>
-
   </el-dialog>
 </template>
 

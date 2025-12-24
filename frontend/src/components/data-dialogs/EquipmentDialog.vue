@@ -4,108 +4,77 @@
     title="设备信息"
     width="520"
     destroy-on-close
-    @close="emits('update:equipmentDialogVisiable', false);"
-    @open="open"
-  >
-    <el-form
-      :model="data.form"
-      :rules="data.rules"
-      :label-width="90"
-    >
-      <el-form-item
-        label="企业编号"
-        prop="companyId"
-      >
+    @close="emits('update:equipmentDialogVisiable', false)"
+    @open="open">
+    <el-form :model="data.form" :rules="data.rules" :label-width="90">
+      <el-form-item label="企业编号" prop="companyId">
         <el-input
           v-model="data.form.companyId"
           autocomplete="off"
           placeholder="请输入企业编号"
-          :disabled="props.companyId != null"
-        />
+          :disabled="props.companyId != null" />
       </el-form-item>
-      <el-form-item
-        label="设备名"
-        prop="productId"
-      >
+      <el-form-item label="设备名" prop="productId">
         <el-input
           v-model="data.form.equipmentName"
           autocomplete="off"
-          placeholder="请输入设备名称"
-        />
+          placeholder="请输入设备名称" />
       </el-form-item>
       <el-form-item>
         <el-select
           v-model="data.form.type"
           placeholder="请选择设备类型"
-          size="large"
-        >
+          size="large">
           <el-option
-            v-for="(item,index) in data.typeOption"
+            v-for="(item, index) in data.typeOption"
             :key="index"
             :label="item.label"
-            :value="item.value"
-          ></el-option>
+            :value="item.value"></el-option>
         </el-select>
       </el-form-item>
-      <el-form-item
-        label="型号"
-        prop="model"
-      >
+      <el-form-item label="型号" prop="model">
         <el-input
           v-model="data.form.model"
           autocomplete="off"
-          placeholder="请输入设备型号"
-        />
+          placeholder="请输入设备型号" />
       </el-form-item>
       <el-form-item>
         <el-select
           v-model="data.form.status"
           placeholder="请选择运行状态"
-          size="large"
-        >
+          size="large">
           <el-option
-            v-for="(item,index) in data.statusOption"
+            v-for="(item, index) in data.statusOption"
             :key="index"
             :label="item.label"
-            :value="item.value"
-          ></el-option>
+            :value="item.value"></el-option>
         </el-select>
       </el-form-item>
-      <el-form-item
-        label="安置时间"
-        prop="createdAt"
-      >
+      <el-form-item label="安置时间" prop="createdAt">
         <div class="block">
           <el-date-picker
             v-model="data.form.createdAt"
             type="datetime"
             placeholder="安置时间"
             format="YYYY-MM-DD HH:mm:ss"
-            value-format="YYYY-MM-DDTHH:mm:ss"
-          />
+            value-format="YYYY-MM-DDTHH:mm:ss" />
         </div>
       </el-form-item>
     </el-form>
     <template #footer>
       <div class="dialog-footer">
-        <el-button
-          type="primary"
-          @click="saveData"
-        >
-          保存
-        </el-button>
+        <el-button type="primary" @click="saveData">保存</el-button>
         <el-button
           type="info"
-          @click="emits('update:equipmentDialogVisiable',false)"
-        >
+          @click="emits('update:equipmentDialogVisiable', false)">
           取消
         </el-button>
       </div>
     </template>
   </el-dialog>
 </template>
-    
-  <script setup>
+
+<script setup>
 import { ref, reactive } from "vue";
 import { addEquipment, updateEquipment } from "@/services/equipment.service";
 import { ElMessage } from "element-plus";
@@ -181,6 +150,5 @@ const open = () => {
   }
 };
 </script>
-    
-<style scoped>
-</style>
+
+<style scoped></style>

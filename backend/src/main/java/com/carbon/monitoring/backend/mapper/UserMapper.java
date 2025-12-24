@@ -9,6 +9,8 @@ public interface UserMapper {
     List<User> selectAll();
     User selectByUserId(Integer UserId);
     User selectByNameAndEmail(String userName, String email);
+
+    String selectEmailByCompanyId(String companyId);
     List<User> selectComUserList(User user);
     void insert(User user);
     boolean updateAvatar(User user);

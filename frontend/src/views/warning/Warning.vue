@@ -1,75 +1,89 @@
 <template>
   <div class="key-equipment">
     <el-card class="selector">
-      <el-form style="display: flex;flex-wrap: wrap;">
+      <el-form style="display: flex; flex-wrap: wrap">
         <el-input
           v-model="data.form.companyName"
           placeholder="请输入公司名"
           prefix-icon="House"
-          style="width: 200px;margin: 10px 30px;"
-          size="large"
-        ></el-input>
+          style="width: 200px; margin: 10px 30px"
+          size="large"></el-input>
       </el-form>
-      <el-button
-        type="primary"
-        size="large"
-        @click="load"
-      >查询</el-button>
+      <el-button type="primary" size="large" @click="load">查询</el-button>
       <el-button
         type="info"
         size="large"
-        style="margin-left: 20px;"
-        @click="reset"
-      >重置</el-button>
+        style="margin-left: 20px"
+        @click="reset">
+        重置
+      </el-button>
     </el-card>
 
     <el-card class="key-equipment-content">
-      <div style="width: 100%;height: 100%;display: flex;justify-content: center;flex-wrap: wrap;">
+      <div
+        style="
+          width: 100%;
+          height: 100%;
+          display: flex;
+          justify-content: center;
+          flex-wrap: wrap;
+        ">
         <div class="key-equipment-list">
           <div
             class="key-equipment-item"
-            v-for="(item,index) in data.keyEquipmentData"
-            :key="index"
-          >
-            <div style="line-height: 180%;width: 75%;">
-              企业编号：{{ item.companyId }}<br>
+            v-for="(item, index) in data.keyEquipmentData"
+            :key="index">
+            <div style="line-height: 180%; width: 75%">
+              企业编号：{{ item.companyId }}
+              <br />
               企业名称：{{ item.companyName }}
             </div>
-            <div style="width: 15%;">
+            <div style="width: 15%">
               <el-button
                 type="danger"
                 size="large"
-              >发送警告</el-button>
+                @click="warningSend(item.companyId, item.companyName)">
+                发送警告
+              </el-button>
             </div>
           </div>
         </div>
-        <div style="width: 100%;margin: 20px; ">
+        <div style="width: 100%; margin: 20px">
           <el-pagination
             v-model:current-page="data.pageNum"
             v-model:page-size="data.pageSize"
-            :page-sizes="[6,12,18,24]"
+            :page-sizes="[6, 12, 18, 24]"
             layout="total, sizes, prev, pager, next, jumper"
             :total="data.total"
             @current-change="load"
             @size-change="load"
-            style="width: 100%;"
-          />
+            style="width: 100%" />
         </div>
       </div>
     </el-card>
+
+    <WarningDialog
+      v-model:warningDialogVisiable="data.warningDialogVisiable"
+      :companyId="data.dialogCompanyId"
+      :companyName="data.dialogCompanyName"></WarningDialog>
   </div>
 </template>
-  
-  <script setup>
+
+<script setup>
 import { ref, reactive } from "vue";
 import { selectCompanyPage } from "@/services/company.service";
+import { WarningDialog } from "@/components/data-dialogs";
 const data = reactive({
   form: { companyName: "" },
   companyData: [],
   pageNum: 1,
   total: 0,
   pageSize: 6,
+  warningDialogVisiable: false,
+  dialogCompanyId: "",
+  dialogCompanyName: "",
 });
+
 const load = async () => {
   const keyEmissionImf = await selectCompanyPage(
     data.form,
@@ -89,9 +103,15 @@ const reset = () => {
   data.form = {};
   load();
 };
+
+const warningSend = (companyId, companyName) => {
+  data.dialogCompanyId = companyId;
+  data.dialogCompanyName = companyName;
+  data.warningDialogVisiable = true;
+};
 </script>
-  
-  <style scoped>
+
+<style scoped>
 .key-equipment {
   width: 100%;
   height: 100%;

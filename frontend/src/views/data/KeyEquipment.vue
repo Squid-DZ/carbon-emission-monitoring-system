@@ -197,7 +197,7 @@ window.addEventListener("resize", resizeHandler);
 .selector {
   width: 100%;
   height: auto;
-  margin: 0.9%;
+  margin: 5px 0.9% 0;
   padding: 6px;
   box-sizing: content-box;
 }
